@@ -20,7 +20,7 @@ body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;min-he
 .hdr{background:var(--surface);border-bottom:1px solid var(--brd);padding:0 20px;height:56px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:30}
 .logo{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap}
 .hdiv{width:1px;height:24px;background:var(--brd)}
-.hsub{font-size:12px;color:var(--muted);flex:1}
+.hdr .lsw{margin-left:auto;flex-shrink:0}.hdr .mine-btn{border-color:rgba(88,101,242,.5);background:var(--acc-dim);color:var(--txt);font-weight:600}
 .lsw{display:flex;gap:2px;background:var(--bg);border-radius:6px;padding:2px;border:1px solid var(--brd)}
 .lb{padding:4px 10px;border-radius:4px;border:none;background:transparent;color:var(--muted);font-size:12px;font-family:'Inter',sans-serif;cursor:pointer;transition:all .15s}
 .lb.active{background:var(--acc);color:#fff;font-weight:600}
@@ -73,7 +73,8 @@ body.edit-mode .editor{display:flex}
 @media(max-width:520px){.editor{margin:12px 16px 24px}.ed-grid{grid-template-columns:1fr;gap:4px}.ed-grid label{margin-top:4px}.ed-save{flex:1;padding:11px 16px}.ed-btn{padding:8px 10px}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--surface);border:1px solid var(--acc);color:var(--txt);padding:10px 16px;border-radius:var(--r);font-size:13px;z-index:200;max-width:calc(100% - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
-@media(max-width:520px){.hsub,.hdiv{display:none}.hdr{gap:8px;padding:0 16px}.lb{padding:4px 7px}.mine-btn{margin-left:auto}}
+@media(max-width:520px){.hdiv{display:none}.hdr{gap:8px;padding:0 12px}.lb{padding:4px 7px}.hdr .mine-btn{padding:5px 8px;font-size:11px;white-space:normal;line-height:1.15;max-width:128px;text-align:left;min-width:0}.hdr .logo{font-size:15px}}
+@media(max-width:375px){.hdr{gap:5px;padding:0 8px}.logo{font-size:14px}.hdr .mine-btn{white-space:normal;line-height:1.15;max-width:105px;text-align:left}.lb{padding:4px 5px}}
 .ctrl{background:var(--surface);border-bottom:1px solid var(--brd);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:56px;z-index:20}
 .ctrl-row1{display:flex;gap:8px;align-items:center;width:100%}
 .flt-toggle{display:none;padding:6px 11px;border-radius:var(--r);border:1px solid var(--brd);background:transparent;color:var(--muted);font-size:12px;font-family:'Inter',sans-serif;cursor:pointer;white-space:nowrap;transition:all .15s;gap:5px;align-items:center}
@@ -303,8 +304,7 @@ input.si::placeholder{color:var(--muted)}
 <div class="hdr">
   <a class="logo" href="./" aria-label="Boardex.am — главная">♟ Boardex.am</a>
   <div class="hdiv"></div>
-  <div class="hsub" id="h-sub"></div>
-  <button class="mine-btn" id="mine-btn" onclick="openCollection()" title="Найти коллекцию продавца">Мои игры</button>
+  <button class="mine-btn" id="mine-btn" onclick="openCollection()" title="Мои игры — поделиться">Мои игры · поделиться</button>
   <div class="lsw">
     <button class="lb active" onclick="setLang('ru')">RU</button>
     <button class="lb" onclick="setLang('en')">EN</button>
@@ -382,9 +382,9 @@ input.si::placeholder{color:var(--muted)}
 
 <script>
 const TR={
-  ru:{sub:'Найди свою игру мечты',si:'Поиск по названию игры...',ll:'Язык',lpl:'Игроки',lpr:'Цена',all:'Все',solo:'Соло',p2:'2 игрока',p4:'до 4',p6:'6+',pa:'Любая',p0:'до 5К',p5:'5–15К',p15:'15–40К',p40:'40К+',sn:'Новые',sc:'Цена ↑',se:'Цена ↓',sr:'Рейтинг BGG',sa:'А → Я',ld:'Дата публикации',lx:'Обмен',da:'Все',dw:'Неделя',dm:'Месяц',dy:'Год',to:'Открыть объявление в чате ↗',sb:'Написать продавцу',sh:'Скрыть ↑',th:'Ищи',ti:'в чате:',up:'уточнить',em:'Ничего не найдено',ft:'Хочешь подключиться к проекту? Пиши <a href=\'https://t.me/EyeAnton\' target=\'_blank\'>@EyeAnton</a> · Данные из открытого Telegram-чата · <a href="#">убрать объявление?</a> · Метаданные: <a href="https://boardgamegeek.com" target="_blank">BGG</a>'},
-  en:{sub:'Find your dream game',si:'Search by game name...',ll:'Language',lpl:'Players',lpr:'Price',all:'All',solo:'Solo',p2:'2p',p4:'up to 4',p6:'6+',pa:'Any',p0:'<5K',p5:'5–15K',p15:'15–40K',p40:'40K+',sn:'Newest',sc:'Price ↑',se:'Price ↓',sr:'BGG rating',sa:'A → Z',ld:'Publication date',lx:'Exchange',da:'All',dw:'Week',dm:'Month',dy:'Year',to:'Open listing in chat ↗',sb:'Message seller',sh:'Hide ↑',th:'Search for',ti:'in chat:',up:'ask price',em:'Nothing found',ft:'Want to join the project? Write <a href=\'https://t.me/EyeAnton\' target=\'_blank\'>@EyeAnton</a> · Data from open Telegram chat · <a href="#">remove listing?</a> · Metadata: <a href="https://boardgamegeek.com" target="_blank">BGG</a>'},
-  hy:{sub:'Հայաստանի սեղանի խաղերի շուկա',si:'Որոնել...',ll:'Լեզու',lpl:'Խաղ.',lpr:'Գին',all:'Բոլ.',solo:'Սոլո',p2:'2 հոգի',p4:'մինչ 4',p6:'6+',pa:'Ցանկ.',p0:'<5K',p5:'5–15K',p15:'15–40K',p40:'40K+',sn:'Նոր',sc:'Գին ↑',se:'Գին ↓',sr:'BGG',sa:'Ա–Ω',ld:'Ամս.',da:'Բոլ.',dw:'Շաբաթ',dm:'Ամիս',dy:'Տարի',to:'Բացել հայտարարությունը ↗',sb:'Գրել վաճառողին',sh:'Թաքցնել ↑',th:'Փնտրի',ti:'խոսակց.:',up:'հստ.',em:'Չի գտնվել',ft:'<a href="https://t.me/used_boardgames_armenia" target="_blank">Telegram</a> · <a href="https://boardgamegeek.com" target="_blank">BGG</a>'}
+  ru:{si:'Поиск по названию игры...',ll:'Язык',lpl:'Игроки',lpr:'Цена',all:'Все',solo:'Соло',p2:'2 игрока',p4:'до 4',p6:'6+',pa:'Любая',p0:'до 5К',p5:'5–15К',p15:'15–40К',p40:'40К+',sn:'Новые',sc:'Цена ↑',se:'Цена ↓',sr:'Рейтинг BGG',sa:'А → Я',ld:'Дата публикации',lx:'Обмен',da:'Все',dw:'Неделя',dm:'Месяц',dy:'Год',to:'Открыть объявление в чате ↗',sb:'Написать продавцу',sh:'Скрыть ↑',th:'Ищи',ti:'в чате:',up:'уточнить',em:'Ничего не найдено',ft:'Хочешь подключиться к проекту? Пиши <a href=\'https://t.me/EyeAnton\' target=\'_blank\'>@EyeAnton</a> · Данные из открытого Telegram-чата · <a href="#">убрать объявление?</a> · Метаданные: <a href="https://boardgamegeek.com" target="_blank">BGG</a>'},
+  en:{si:'Search by game name...',ll:'Language',lpl:'Players',lpr:'Price',all:'All',solo:'Solo',p2:'2p',p4:'up to 4',p6:'6+',pa:'Any',p0:'<5K',p5:'5–15K',p15:'15–40K',p40:'40K+',sn:'Newest',sc:'Price ↑',se:'Price ↓',sr:'BGG rating',sa:'A → Z',ld:'Publication date',lx:'Exchange',da:'All',dw:'Week',dm:'Month',dy:'Year',to:'Open listing in chat ↗',sb:'Message seller',sh:'Hide ↑',th:'Search for',ti:'in chat:',up:'ask price',em:'Nothing found',ft:'Want to join the project? Write <a href=\'https://t.me/EyeAnton\' target=\'_blank\'>@EyeAnton</a> · Data from open Telegram chat · <a href="#">remove listing?</a> · Metadata: <a href="https://boardgamegeek.com" target="_blank">BGG</a>'},
+  hy:{si:'Որոնել...',ll:'Լեզու',lpl:'Խաղ.',lpr:'Գին',all:'Բոլ.',solo:'Սոլո',p2:'2 հոգի',p4:'մինչ 4',p6:'6+',pa:'Ցանկ.',p0:'<5K',p5:'5–15K',p15:'15–40K',p40:'40K+',sn:'Նոր',sc:'Գին ↑',se:'Գին ↓',sr:'BGG',sa:'Ա–Ω',ld:'Ամս.',da:'Բոլ.',dw:'Շաբաթ',dm:'Ամիս',dy:'Տարի',to:'Բացել հայտարարությունը ↗',sb:'Գրել վաճառողին',sh:'Թաքցնել ↑',th:'Փնտրի',ti:'խոսակց.:',up:'հստ.',em:'Չի գտնվել',ft:'<a href="https://t.me/used_boardgames_armenia" target="_blank">Telegram</a> · <a href="https://boardgamegeek.com" target="_blank">BGG</a>'}
 };
 let lang='ru';
 function setLang(l){
@@ -430,7 +430,6 @@ applyTR();render();
 function applyTR(){
   if(typeof updateCollectionText==='function')updateCollectionText();
   const t=TR[lang];
-  document.getElementById('h-sub').textContent=t.sub;
   document.getElementById('sq').placeholder=t.si;
   document.getElementById('lbl-l').textContent=t.ll;
   document.getElementById('lbl-pl').textContent=t.lpl;
@@ -698,14 +697,14 @@ async function saveRow(i){
 function sellerUrl(nick){return location.origin+location.pathname+'?u='+encodeURIComponent(nick)}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(window._toastT);window._toastT=setTimeout(()=>t.classList.remove('on'),2500)}
 const COLLECTION_TEXT={
- ru:{button:'Мои игры',title:'Найти свои игры',hint:'Введите ник или имя, под которым вы разместили объявления.',placeholder:'Например, @eyeanton',find:'Показать игры',notFound:'Не нашли продавца. Проверьте написание ника или откройте коллекцию из карточки игры.',share:'Поделиться',copy:'Скопировать ссылку',copied:'Ссылка на коллекцию скопирована',choose:'Выберите продавца',all:'Все игры продавца',description:'Об игре',source:'Источник',note:'От продавца'},
- en:{button:'My games',title:'Find your games',hint:'Enter the nickname or name you used in your listings.',placeholder:'E.g. @eyeanton',find:'Show games',notFound:'Seller not found. Check the nickname or open the collection from a listing.',share:'Share',copy:'Copy link',copied:'Collection link copied',choose:'Choose seller',all:'All seller’s games',description:'About the game',source:'Source',note:'Seller’s note'},
- hy:{button:'Իմ խաղերը',title:'Գտնել իմ խաղերը',hint:'Մուտքագրեք վաճառողի մականունը կամ անունը։',placeholder:'Օրինակ՝ @eyeanton',find:'Ցուցադրել խաղերը',notFound:'Վաճառողը չի գտնվել։ Ստուգեք մականունը։',share:'Կիսվել',copy:'Պատճենել հղումը',copied:'Հղումը պատճենված է',choose:'Ընտրեք վաճառողին',all:'Վաճառողի բոլոր խաղերը',description:'Խաղի մասին',source:'Աղբյուր',note:'Վաճառողի նշում'}
+ ru:{button:'Мои игры · поделиться',title:'Мои игры',hint:'Введите свой ник, чтобы найти все опубликованные вами игры и поделиться ими одной ссылкой.',placeholder:'Ваш ник',find:'Показать игры',notFound:'Не нашли продавца. Проверьте написание ника или откройте коллекцию из карточки игры.',share:'Поделиться',copy:'Скопировать ссылку',copied:'Ссылка на коллекцию скопирована',choose:'Выберите продавца',all:'Все игры продавца',description:'Об игре',source:'Источник',note:'От продавца'},
+ en:{button:'My games · share',title:'My games',hint:'Enter your nickname to find all the games you listed and share them with a single link.',placeholder:'Your nickname',find:'Show games',notFound:'Seller not found. Check the nickname or open the collection from a listing.',share:'Share',copy:'Copy link',copied:'Collection link copied',choose:'Choose seller',all:'All seller’s games',description:'About the game',source:'Source',note:'Seller’s note'},
+ hy:{button:'Իմ խաղերը · կիսվել',title:'Իմ խաղերը',hint:'Մուտքագրեք ձեր մականունը՝ գտնելու ձեր բոլոր հրապարակված խաղերը և կիսվելու մեկ հղումով։',placeholder:'Ձեր մականունը',find:'Ցուցադրել խաղերը',notFound:'Վաճառողը չի գտնվել։ Ստուգեք մականունը։',share:'Կիսվել',copy:'Պատճենել հղումը',copied:'Հղումը պատճենված է',choose:'Ընտրեք վաճառողին',all:'Վաճառողի բոլոր խաղերը',description:'Խաղի մասին',source:'Աղբյուր',note:'Վաճառողի նշում'}
 };
 function ct(){return COLLECTION_TEXT[lang]||COLLECTION_TEXT.ru;}
 function sellers(){return Array.from(new Set(publicRows.map(r=>r.s).filter(Boolean)));}
 function sellerMatch(q){const n=canonicalSeller(q);if(!n)return[];const all=sellers(),exact=all.filter(x=>canonicalSeller(x)===n);return exact.length?exact:all.filter(x=>canonicalSeller(x).includes(n)&&!/^seller-/.test(x));}
-function updateCollectionText(){const t=ct(),id=s=>document.getElementById(s);id('mine-btn').textContent=t.button;id('share-collection').textContent=t.share;
+function updateCollectionText(){const t=ct(),id=s=>document.getElementById(s);id('mine-btn').textContent=t.button;id('mine-btn').title=t.button;id('share-collection').textContent=t.share;
  const dialog=id('collection-dialog');if(!dialog)return;
  id('collection-title').textContent=t.title;id('collection-hint').textContent=t.hint;id('collection-nick').placeholder=t.placeholder;id('collection-submit').textContent=t.find;id('collection-copy').textContent=t.copy;
 }
@@ -1152,7 +1151,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const x=document.qu
 })();
 </script>
 
-<dialog id="collection-dialog" class="collection-dialog"><button class="collection-close" type="button" aria-label="Закрыть" onclick="this.closest('dialog').close()">✕</button><form onsubmit="findCollection(event)"><h2 id="collection-title">Найти свои игры</h2><p id="collection-hint">Введите ник продавца.</p><input id="collection-nick" maxlength="100" autocomplete="off" placeholder="@eyeanton" required><button type="submit" id="collection-submit" class="modal-btn">Показать игры</button></form><p id="collection-status" role="status"></p><div id="collection-results"></div><div id="collection-link" hidden><input id="collection-url" readonly><button id="collection-copy" class="modal-btn" onclick="copyCollectionLink()">Скопировать ссылку</button></div></dialog>
+<dialog id="collection-dialog" class="collection-dialog"><button class="collection-close" type="button" aria-label="Закрыть" onclick="this.closest('dialog').close()">✕</button><form onsubmit="findCollection(event)"><h2 id="collection-title">Мои игры</h2><p id="collection-hint">Введите свой ник, чтобы найти все опубликованные вами игры и поделиться ими одной ссылкой.</p><input id="collection-nick" maxlength="100" autocomplete="off" placeholder="Ваш ник" required><button type="submit" id="collection-submit" class="modal-btn">Показать игры</button></form><p id="collection-status" role="status"></p><div id="collection-results"></div><div id="collection-link" hidden><input id="collection-url" readonly><button id="collection-copy" class="modal-btn" onclick="copyCollectionLink()">Скопировать ссылку</button></div></dialog>
 <div id="modal-ov" onclick="if(event.target===this)closeModal()">
   <div class="modal" id="modal-box">
     <button class="modal-close" onclick="closeModal()">✕</button>
