@@ -884,7 +884,7 @@ function setCardPhoto(el,i){
   el.dataset.photo=String(i);
   photos.forEach((im,n)=>{im.classList.toggle('active',n===i);im.setAttribute('aria-hidden',String(n!==i));});
   el.querySelectorAll('.card-gallery-progress span').forEach((bar,n)=>bar.classList.toggle('active',n===i));
-  const label=el.querySelector('.mockup-caption'); if(label){ const kind=photos[i]?.dataset.kind||''; const caption=photos[i]?.dataset.label||''; label.hidden=!kind&&!caption; label.textContent=caption|| (kind==='edition'?(lang==='ru'?'Обложка издания':'Edition artwork'):kind==='base'?(lang==='ru'?'Илл. базы':'Base illustration'):kind==='original'?(lang==='ru'?'Ориг. издание':'Original ed.'):(lang==='ru'?'Иллюстрация':'Illustration')); }
+  const label=el.querySelector('.mockup-caption'); if(label){const caption=photos[i]?.dataset.label||'';label.hidden=!caption;label.textContent=caption;}
 }
 function scrubGallery(el,event){
   if(event.pointerType!=='mouse'&&event.pointerType!=='pen')return;
@@ -929,7 +929,7 @@ function card(r,idx){
   else if(r._img)cov+=`<img class="cov-img" src="${esc(r._img)}" alt="" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()">`;
   else if(cid)cov+=`<img class="cov-img" src="covers/${cid}.webp" data-fb="${esc(b&&b.bgg_id===cid?b.image||'':'')}" alt="" loading="lazy" onload="this.classList.add('ok')" onerror="if(this.dataset.fb){const u=this.dataset.fb;this.removeAttribute('data-fb');this.src=u}else{this.remove()}">`;
   cov+='<div class="cov-grad"></div>';
-  const m=mockupFor(r); if(!m&&gallery[0]?.scope)cov+='<span class="mockup-caption">'+esc(gallery[0][lang]||gallery[0].ru)+'</span>'; if(m)cov+='<span class="mockup-caption">'+(m.base?(lang==='ru'?'Илл. базы':'Base illustration'):m.original?(lang==='ru'?'Ориг. издание':'Original ed.'):(lang==='ru'?'Иллюстрация':'Illustration'))+'</span>';
+  if(gallery.some(g=>g.scope))cov+='<span class="mockup-caption"'+(gallery[0]?.scope?'':' hidden')+'>'+esc(gallery[0]?.scope?(gallery[0][lang]||gallery[0].ru):'')+'</span>';
   let badges='';
   const bp=[];
   if(b?.rating)bp.push(`<span class="rat-b">★ ${b.rating}</span>`);
