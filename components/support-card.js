@@ -4,7 +4,6 @@
 (() => {
  if(customElements.get('eye-support'))return;
  const links=[
-  {provider:'Gumroad',currency:'USD',icon:'$',href:'https://leritosha.gumroad.com/coffee'},
   {provider:'Ko-fi',currency:'USD',icon:'$',href:'https://ko-fi.com/eyeanton'},
   {provider:'Т-Банк',currency:'RUB',icon:'₽',href:'https://t.tb.ru/pm_short/1wgNX6paN8T'}
  ];
