@@ -397,8 +397,8 @@ const AMD_PER_USD=357.13; // Central Bank of Armenia, 25 Dec 2026: https://old.c
 let curr='AMD';try{if(localStorage.getItem('boardex-currency')==='USD')curr='USD'}catch{}
 function shownPrice(amount,from='AMD'){
  const n=Number(amount);if(!Number.isFinite(n))return '';
- if(curr==='USD'&&from==='AMD')return '≈ $'+Math.ceil(n/AMD_PER_USD).toLocaleString('en-US');
- if(curr==='AMD'&&from==='USD')return '≈ '+Math.ceil(n*AMD_PER_USD).toLocaleString('ru')+' ֏';
+ if(curr==='USD'&&from==='AMD')return '$'+Math.ceil(n/AMD_PER_USD).toLocaleString('en-US');
+ if(curr==='AMD'&&from==='USD')return Math.ceil(n*AMD_PER_USD).toLocaleString('ru')+' ֏';
  return from==='USD'?'$'+Math.ceil(n).toLocaleString('en-US'):n.toLocaleString('ru')+(from==='AMD'?' ֏':' '+from);
 }
 function updateCurrencyControls(){
