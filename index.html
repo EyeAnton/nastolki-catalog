@@ -75,6 +75,10 @@ body.edit-mode .editor{display:flex}
 .toast.on{opacity:1}
 @media(max-width:520px){.hdiv{display:none}.hdr{gap:8px;padding:0 12px}.lb{padding:4px 7px}.hdr .mine-btn{padding:5px 8px;font-size:11px;white-space:normal;line-height:1.15;max-width:128px;text-align:left;min-width:0}.hdr .logo{font-size:15px}}
 @media(max-width:375px){.hdr{gap:5px;padding:0 8px}.logo{font-size:14px}.hdr .mine-btn{white-space:normal;line-height:1.15;max-width:105px;text-align:left}.lb{padding:4px 5px}}
+
+.hdr-actions{margin-left:auto;display:flex;align-items:center;gap:6px;flex-shrink:0}.hdr .hdr-actions .lsw{margin-left:0}.currency-switch{display:flex;gap:2px;background:var(--bg);border-radius:6px;padding:2px;border:1px solid var(--brd)}.currency-btn{font:600 13px/1.2 Inter,sans-serif;color:var(--muted);background:transparent;border:0;border-radius:4px;min-width:29px;padding:4px 8px;cursor:pointer}.currency-btn.active{background:var(--acc);color:white}.currency-btn:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+@media(max-width:520px){.hdr{gap:5px;padding:0 8px}.hdr-actions{gap:4px}.hdr .mine-btn{max-width:98px;padding:5px 6px;font-size:10px}.currency-btn{min-width:23px;padding:4px 5px}.lb{padding:4px 5px}.hdr .logo{font-size:14px}}
+@media(max-width:375px){.hdr{gap:4px;padding:0 6px}.hdr-actions{gap:3px}.hdr .logo{font-size:12px;flex-shrink:0}.hdr .mine-btn{max-width:82px;padding:4px 4px;font-size:9px}.lsw,.currency-switch{gap:1px;padding:2px}.lb{padding:4px 3px;font-size:10px}.currency-btn{min-width:20px;padding:4px 3px;font-size:12px}}
 .ctrl{background:var(--surface);border-bottom:1px solid var(--brd);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:56px;z-index:20}
 .ctrl-row1{display:flex;gap:8px;align-items:center;width:100%}
 .flt-toggle{display:none;padding:6px 11px;border-radius:var(--r);border:1px solid var(--brd);background:transparent;color:var(--muted);font-size:12px;font-family:'Inter',sans-serif;cursor:pointer;white-space:nowrap;transition:all .15s;gap:5px;align-items:center}
@@ -294,17 +298,23 @@ input.si::placeholder{color:var(--muted)}
 .qcard-support play-cost{margin-top:8px;width:100%;z-index:1;--cost-accent:var(--grn);--cost-bg:rgba(19,23,37,.83)}#modal-cost summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--txt);line-height:1.5}#modal-cost play-cost{margin-top:8px;--cost-accent:var(--grn)}
 </style>
 <script src="components/support-card.js?v=20261228-1520" defer></script>
-<script src="components/play-cost.js" defer></script>
+<script src="components/play-cost.js?v=20261228-1524" defer></script>
 </head>
 <body>
 <div class="hdr">
   <a class="logo" href="./" aria-label="Boardex.am — главная">♟ Boardex.am</a>
   <div class="hdiv"></div>
   <button class="mine-btn" id="mine-btn" onclick="openCollection()" title="Мои игры — поделиться">Мои игры · поделиться</button>
+  <div class="hdr-actions">
+  <div class="currency-switch" role="group" aria-label="Валюта" title="Курс ЦБ Армении на 25.12.2026: 1 USD = 357,13 ֏. Пересчёт справочный.">
+    <button class="currency-btn active" data-currency="AMD" aria-label="Армянский драм" aria-pressed="true" onclick="setCurrency('AMD')">֏</button>
+    <button class="currency-btn" data-currency="USD" aria-label="US dollar" aria-pressed="false" onclick="setCurrency('USD')">$</button>
+  </div>
   <div class="lsw">
     <button class="lb active" onclick="setLang('ru')">RU</button>
     <button class="lb" onclick="setLang('en')">EN</button>
     <button class="lb" onclick="setLang('hy')">ՀՅ</button>
+  </div>
   </div>
 </div>
 <div class="ctrl">
@@ -383,6 +393,21 @@ const TR={
   hy:{si:'Որոնել...',ll:'Լեզու',lpl:'Խաղ.',lpr:'Գին',all:'Բոլ.',solo:'Սոլո',p2:'2 հոգի',p4:'մինչ 4',p6:'6+',pa:'Ցանկ.',p0:'<5K',p5:'5–15K',p15:'15–40K',p40:'40K+',sn:'Նոր',sc:'Գին ↑',se:'Գին ↓',sr:'BGG',sa:'Ա–Ω',ld:'Ամս.',da:'Բոլ.',dw:'Շաբաթ',dm:'Ամիս',dy:'Տարի',to:'Բացել հայտարարությունը ↗',sb:'Գրել վաճառողին',sh:'Թաքցնել ↑',th:'Փնտրի',ti:'խոսակց.:',up:'հստ.',em:'Չի գտնվել',ft:'<a href="https://t.me/used_boardgames_armenia" target="_blank">Telegram</a> · <a href="https://boardgamegeek.com" target="_blank">BGG</a>'}
 };
 let lang='ru';
+const AMD_PER_USD=357.13; // Central Bank of Armenia, 25 Dec 2026: https://old.cba.am/en/sitepages/exchangearchive.aspx
+let curr='AMD';try{if(localStorage.getItem('boardex-currency')==='USD')curr='USD'}catch{}
+function shownPrice(amount,from='AMD'){
+ const n=Number(amount);if(!Number.isFinite(n))return '';
+ if(curr==='USD'&&from==='AMD')return '≈ $'+Math.ceil(n/AMD_PER_USD).toLocaleString('en-US');
+ if(curr==='AMD'&&from==='USD')return '≈ '+Math.ceil(n*AMD_PER_USD).toLocaleString('ru')+' ֏';
+ return from==='USD'?'$'+Math.ceil(n).toLocaleString('en-US'):n.toLocaleString('ru')+(from==='AMD'?' ֏':' '+from);
+}
+function updateCurrencyControls(){
+ document.querySelectorAll('.currency-btn').forEach(b=>{const a=b.dataset.currency===curr;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a))});
+ const t=TR[lang],usd=curr==='USD';
+ for(const [id,l] of [['fc-p0',usd?'≤ $14':t.p0],['fc-p5',usd?'$15–42':t.p5],['fc-p15',usd?'$43–112':t.p15],['fc-p40',usd?'$113+':t.p40]])document.getElementById(id).textContent=l;
+}
+function setCurrency(c){if(!['AMD','USD'].includes(c)||curr===c)return;curr=c;try{localStorage.setItem('boardex-currency',c)}catch{}updateCurrencyControls();render()}
+
 function setLang(l){
   lang=l;
   document.querySelectorAll('.lb').forEach(b=>{
@@ -447,6 +472,7 @@ function applyTR(){
   document.getElementById('fc-p5').textContent=t.p5;
   document.getElementById('fc-p15').textContent=t.p15;
   document.getElementById('fc-p40').textContent=t.p40;
+  updateCurrencyControls();
   document.getElementById('so-n').textContent=t.sn;
   document.getElementById('so-c').textContent=t.sc;
   document.getElementById('so-e').textContent=t.se;
@@ -824,7 +850,7 @@ function retailCards(r){
    let u;try{u=new URL(o.url)}catch{return ''}
    if(u.protocol!=='https:'||!['hobbygames.am','www.hobbygames.am','hobby.am','www.hobby.am','amazon.com','www.amazon.com'].includes(u.hostname)||u.pathname==='/'||(/amazon\.com$/.test(u.hostname)&&!/(?:\/dp\/|\/gp\/product\/)[A-Z0-9]{10}(?:\/|$)/i.test(u.pathname)))return '';
    const store=o.seller==='Hobby Games Armenia'?'Hobby Games':o.seller;
-   const amount=Number(o.amount).toLocaleString('ru')+(o.currency==='AMD'?' ֏':' '+o.currency);
+   const amount=shownPrice(o.amount,o.currency);
    return '<a class="retail-card" href="'+qa(u.href)+'" target="_blank" rel="noopener noreferrer" title="'+qa(o.seller+' · '+o.date)+'" onclick="event.stopPropagation()"><span>'+esc(store)+'</span><strong>'+esc(amount)+' <span aria-hidden="true">↗</span></strong></a>';
  }).filter(Boolean);
  if(!links.length)return '';
@@ -897,7 +923,7 @@ function cardGalleryKey(el,event,i){
 function card(r,idx){
   const b=bggOf(r),cid=coverId(r);
   const lc=r.l==='ENG'?'eng':r.l==='РУС'?'rus':'';
-  const price=r.p?r.p.toLocaleString('ru')+' ֏':TR[lang].up;
+  const price=r.p?shownPrice(r.p):TR[lang].up;
   const pc=r.p?'':'unk';
   const ds=r.d.length>4?r.d.slice(0,6)+r.d.slice(8):'';
   const t=TR[lang];
@@ -933,7 +959,7 @@ function card(r,idx){
       ${r.n?`<div class="note-txt">${esc(r.n)}</div>`:''}
     </div>
     <div class="cfoot">
-      <span class="price ${pc}">${price}</span>
+      <span class="price ${pc}"${r.p?` title="${r.p.toLocaleString('ru')} ֏"`:``}>${price}</span>
       <div class="sell-btn" onclick="showHint(this)" ${sellerContact(r)?'data-url="'+qa(sellerContact(r))+'"':''} >
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
         <span class="sb-txt">${t.sb}</span>
@@ -996,7 +1022,7 @@ function renderQuote(item,n){
   const em=['🎲','🃏','♟️','🧩','🎯','🎮','🏆','🗺️','🧙','🐉','🎴','🎭'];
   const bg='<div class="qcard-pattern" aria-hidden="true">'+Array.from({length:64},(_,i)=>'<span>'+em[(i*7+Math.floor(i/5))%em.length]+'</span>').join('')+'</div>';
   const phrase=lang==='ru'?item.t.replace(/(^|\s)([а-яё]{1,2}|для|над|под|без|при|про)\s+/giu,'$1$2\u00a0').replace(/(?<=[а-яё])-(?=[а-яё])/giu,'‑').replace(/ ([—–])/g,'\u00a0$1'):item.t;
-  const support=n%3===1?'<eye-support locale="'+qa(lang)+'" project="Boardex"></eye-support>':n%3===2?'<play-cost locale="'+qa(lang)+'"></play-cost>':'';
+  const support=n%3===1?'<eye-support locale="'+qa(lang)+'" project="Boardex"></eye-support>':n%3===2?'<play-cost locale="'+qa(lang)+'" currency="'+curr+'"></play-cost>':'';
   return '<div class="qcard'+(support?' qcard-support':'')+'">'+bg+'<div class="qcard-text">'+esc(phrase)+'</div><div class="qcard-sub">'+esc(item.s)+'</div>'+support+'</div>';
 }
 function quoteCard(){
@@ -1050,10 +1076,10 @@ function openCard(i,initialPhoto=0){
   document.getElementById('modal-title').textContent=dispT(r);
   describeGame(r,b);
   const sc=document.getElementById('modal-seller-collection');sc.href=sellerUrl(r.s);sc.textContent=ct().all+' ↗';
-  const cost=document.getElementById('modal-cost');cost.open=false;const widget=cost.querySelector('play-cost');widget.setAttribute('locale',lang);widget.setAttribute('price',r.p??'');cost.querySelector('summary').textContent=lang==='ru'?'Сколько стоит партия?':'Cost per play';
+  const cost=document.getElementById('modal-cost');cost.open=false;const widget=cost.querySelector('play-cost');widget.setAttribute('locale',lang);widget.setAttribute('currency',curr);widget.setAttribute('price',r.p?(curr==='USD'?Math.ceil(r.p/AMD_PER_USD):r.p):'');cost.querySelector('summary').textContent=lang==='ru'?'Сколько стоит партия?':'Cost per play';
   // meta
-  const price=r.p?r.p.toLocaleString('ru')+' ֏':TR[lang].up;
-  let meta='<span class="modal-price">'+price+'</span>';
+  const price=r.p?shownPrice(r.p):TR[lang].up;
+  let meta='<span class="modal-price"'+(r.p?' title="'+r.p.toLocaleString('ru')+' ֏"':'')+'>'+price+'</span>';
   document.getElementById('modal-meta').innerHTML=meta;
   // tags row
   let tags='';
