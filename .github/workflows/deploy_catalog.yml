@@ -28,4 +28,7 @@ jobs:
       - name: Publish existing Pages project
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: npx --yes wrangler@4 pages deploy dist --project-name=nastolki-catalog --branch=main --commit-dirty=true
+        run: |
+          # Legacy secret may have a leading UTF-8 BOM from a Windows text file.
+          export CLOUDFLARE_API_TOKEN="$(node -e 'process.stdout.write((process.env.CLOUDFLARE_API_TOKEN||"").replace(/^\uFEFF/,"").trim())')"
+          npx --yes wrangler@4 pages deploy dist --project-name=nastolki-catalog --branch=main --commit-dirty=true
