@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta name="catalog-build" content="20261228-1202">
+<meta name="catalog-build" content="20261228-1210">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Boardex.am</title>
@@ -193,6 +193,39 @@ input.si::placeholder{color:var(--muted)}
 .retail-compare{padding:7px 0 0;display:flex;flex-direction:column;gap:5px}.retail-label{color:var(--muted);font-size:10px;font-weight:600}.retail-grid{display:flex;flex-wrap:wrap;gap:5px}.retail-card{flex:1 1 94px;min-width:80px;border:1px solid var(--brd);border-radius:7px;padding:6px 7px;color:var(--txt);background:var(--surface);text-decoration:none;display:flex;flex-direction:column;gap:2px}.retail-card:hover{border-color:var(--acc)}.retail-card small{color:var(--muted);font-size:9px;line-height:1.25}.retail-card strong{font:600 12px Inter,sans-serif}.retail-card.out{opacity:.65}.retail-card small.base{color:var(--ylw)}
 .cov-real{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#191b20;filter:saturate(1.08) contrast(1.06)}.photo-stage{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:#17181d;display:flex;align-items:center;justify-content:center}.photo-stage img{width:100%;height:100%;object-fit:contain;filter:saturate(1.08) contrast(1.06)}.photo-stage img.rotated{width:75%;height:100%;transform:rotate(90deg)}.photo-caption{font-size:12px;padding:6px 12px;color:var(--muted);text-align:center}.photo-thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:0 10px 8px}.photo-thumb{height:50px;background:var(--bg);border:1px solid var(--brd);padding:0;border-radius:5px;overflow:hidden;cursor:pointer}.photo-thumb.active{border-color:#8fa0ff;box-shadow:0 0 0 1px #8fa0ff}.photo-thumb img{width:100%;height:100%;object-fit:contain;filter:saturate(1.08) contrast(1.06)}.photo-thumb img.rotated{transform:rotate(90deg)}.photo-count{position:absolute;z-index:3;bottom:9px;right:8px;background:#111b2ce0;color:white;border-radius:6px;padding:5px 7px;font-size:11px;font-weight:600}.photo-stage button{position:absolute;top:6px;right:6px;color:#fff;background:#111b2ce0;border:0;border-radius:6px;padding:5px 8px;cursor:pointer}.hidden-gallery{display:none!important}
 .modal-close{z-index:5}.photo-stage{cursor:zoom-in}.photo-stage.expanded{position:fixed;inset:12px;width:auto;height:auto;aspect-ratio:auto;z-index:201;background:#111;cursor:zoom-out}.photo-stage.expanded img.rotated{width:min(75vh,95vw);height:100%}.photo-stage.expanded img{max-width:100%;max-height:100%}.modal-compare .retail-compare{padding-top:0}
+
+/* Seller price and message are primary; retail comparisons are secondary. */
+.cfoot{align-items:stretch;gap:7px;padding:11px 12px 12px}
+.cfoot .price{font-size:20px;line-height:1.15;color:var(--grn)}
+.cfoot .price.unk{font-size:13px;color:var(--dim)}
+.cfoot .sell-btn{justify-content:center;align-self:stretch;width:auto;background:var(--acc);border-color:transparent;color:white;font-size:12px;font-weight:650;padding:8px 5px;min-height:32px;margin:0;text-align:center}
+.cfoot .sell-btn:hover{background:var(--acc-h)}
+.cfoot .retail-compare{border-top:1px solid var(--brd);padding-top:7px;margin-top:2px}
+.retail-card{padding:5px 6px;background:transparent;border-color:var(--brd);color:var(--muted);flex-basis:92px;min-width:0}
+.retail-card strong{font-size:11px;color:var(--muted);font-weight:600}
+.retail-label{font-size:9px;font-weight:500}
+.modal-compare:not(:empty){border-top:1px solid var(--brd);padding-top:9px}
+.modal-meta .modal-price{font-size:24px}
+@media(max-width:520px){.cfoot{padding:9px 8px}.cfoot .sell-btn{font-size:11px;gap:3px}.retail-card{flex-basis:68px;padding:5px}}
+/* Card gallery: desktop scrub by horizontal position and mobile swipe. */
+.cov.has-gallery{touch-action:pan-y;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.card-gallery-photo{opacity:0;visibility:hidden;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.card-gallery-photo.active{opacity:1;visibility:visible}
+.card-gallery-photo.rotated{transform:rotate(90deg)}
+.card-gallery-progress{position:absolute;z-index:4;inset:auto 8px 7px;display:flex;gap:4px;pointer-events:none;padding:4px 0}
+.card-gallery-progress span{height:3px;flex:1;border-radius:8px;background:rgba(255,255,255,.38);box-shadow:0 1px 2px #0008}
+.card-gallery-progress span.active{background:#fff;box-shadow:0 0 4px #fff8}
+.has-gallery .photo-count{bottom:22px;pointer-events:none}
+.cov:focus-visible{outline:2px solid var(--acc);outline-offset:-3px}
+.set-summary{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;margin:2px 0 4px}
+.set-label{font-size:10px;font-weight:650;color:#d5d9ff;background:var(--acc-dim);border:1px solid rgba(88,101,242,.35);padding:4px 7px;border-radius:6px;white-space:nowrap;line-height:1.2}
+.set-boxes{display:flex;align-items:center;gap:5px;flex-shrink:1;min-width:0;padding:3px 5px 3px 0}
+.set-box{position:relative;display:inline-flex;align-items:center;width:clamp(22px,4vw,38px);height:38px;flex-shrink:1;min-width:19px;perspective:180px}
+.set-box img{display:block;width:100%;height:100%;object-fit:contain;position:relative;transform:rotateY(-18deg) rotateZ(-4deg);transform-origin:center;filter:drop-shadow(2px 2px 2px #0009);border-radius:1px}
+.set-box::after{content:'';position:absolute;z-index:-1;right:-2px;top:4px;bottom:4px;width:4px;background:linear-gradient(90deg,#414853,#171a20);transform:skewY(-12deg);border-radius:0 1px 1px 0}
+.set-box:nth-child(2){height:34px}.set-box:nth-child(3){height:31px}
+@media(max-width:400px){.set-summary{gap:3px}.set-label{padding:4px 5px}.set-boxes{gap:3px}.set-box{width:23px;height:29px}.set-box:nth-child(2){height:26px}.set-box:nth-child(3){height:24px}}
+.amazon-card strong{font-size:11px;font-weight:550;color:var(--muted)}.amazon-card strong:hover{color:var(--txt)}.amazon-set{flex-basis:135px}.amazon-components{display:flex;flex-wrap:wrap;gap:3px 8px;font-size:10px;line-height:1.3}.amazon-components a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}.amazon-components a:hover{color:var(--txt)}
 </style>
 </head>
 <body>
@@ -278,9 +311,9 @@ input.si::placeholder{color:var(--muted)}
 
 <script>
 const TR={
-  ru:{sub:'Найди свою игру мечты',si:'Поиск по названию игры...',ll:'Язык',lpl:'Игроки',lpr:'Цена',all:'Все',solo:'Соло',p2:'2 игрока',p4:'до 4',p6:'6+',pa:'Любая',p0:'до 5К',p5:'5–15К',p15:'15–40К',p40:'40К+',sn:'Новые',sc:'Цена ↑',se:'Цена ↓',sr:'Рейтинг BGG',sa:'А → Я',ld:'Дата публикации',lx:'Обмен',da:'Все',dw:'Неделя',dm:'Месяц',dy:'Год',to:'Открыть объявление в чате ↗',sb:'Найти продавца →',sh:'Скрыть ↑',th:'Ищи',ti:'в чате:',up:'уточнить',em:'Ничего не найдено',ft:'Хочешь подключиться к проекту? Пиши <a href=\'https://t.me/EyeAnton\' target=\'_blank\'>@EyeAnton</a> · Данные из открытого Telegram-чата · <a href="#">убрать объявление?</a> · Метаданные: <a href="https://boardgamegeek.com" target="_blank">BGG</a>'},
-  en:{sub:'Find your dream game',si:'Search by game name...',ll:'Language',lpl:'Players',lpr:'Price',all:'All',solo:'Solo',p2:'2p',p4:'up to 4',p6:'6+',pa:'Any',p0:'<5K',p5:'5–15K',p15:'15–40K',p40:'40K+',sn:'Newest',sc:'Price ↑',se:'Price ↓',sr:'BGG rating',sa:'A → Z',ld:'Publication date',lx:'Exchange',da:'All',dw:'Week',dm:'Month',dy:'Year',to:'Open listing in chat ↗',sb:'Find seller →',sh:'Hide ↑',th:'Search for',ti:'in chat:',up:'ask price',em:'Nothing found',ft:'Want to join the project? Write <a href=\'https://t.me/EyeAnton\' target=\'_blank\'>@EyeAnton</a> · Data from open Telegram chat · <a href="#">remove listing?</a> · Metadata: <a href="https://boardgamegeek.com" target="_blank">BGG</a>'},
-  hy:{sub:'Հայաստանի սեղանի խաղերի շուկա',si:'Որոնել...',ll:'Լեզու',lpl:'Խաղ.',lpr:'Գին',all:'Բոլ.',solo:'Սոլո',p2:'2 հոգի',p4:'մինչ 4',p6:'6+',pa:'Ցանկ.',p0:'<5K',p5:'5–15K',p15:'15–40K',p40:'40K+',sn:'Նոր',sc:'Գին ↑',se:'Գին ↓',sr:'BGG',sa:'Ա–Ω',ld:'Ամս.',da:'Բոլ.',dw:'Շաբաթ',dm:'Ամիս',dy:'Տարի',to:'Բացել հայտարարությունը ↗',sb:'Գտնել →',sh:'Թաքցնել ↑',th:'Փնտրի',ti:'խոսակց.:',up:'հստ.',em:'Չի գտնվել',ft:'<a href="https://t.me/used_boardgames_armenia" target="_blank">Telegram</a> · <a href="https://boardgamegeek.com" target="_blank">BGG</a>'}
+  ru:{sub:'Найди свою игру мечты',si:'Поиск по названию игры...',ll:'Язык',lpl:'Игроки',lpr:'Цена',all:'Все',solo:'Соло',p2:'2 игрока',p4:'до 4',p6:'6+',pa:'Любая',p0:'до 5К',p5:'5–15К',p15:'15–40К',p40:'40К+',sn:'Новые',sc:'Цена ↑',se:'Цена ↓',sr:'Рейтинг BGG',sa:'А → Я',ld:'Дата публикации',lx:'Обмен',da:'Все',dw:'Неделя',dm:'Месяц',dy:'Год',to:'Открыть объявление в чате ↗',sb:'Написать продавцу',sh:'Скрыть ↑',th:'Ищи',ti:'в чате:',up:'уточнить',em:'Ничего не найдено',ft:'Хочешь подключиться к проекту? Пиши <a href=\'https://t.me/EyeAnton\' target=\'_blank\'>@EyeAnton</a> · Данные из открытого Telegram-чата · <a href="#">убрать объявление?</a> · Метаданные: <a href="https://boardgamegeek.com" target="_blank">BGG</a>'},
+  en:{sub:'Find your dream game',si:'Search by game name...',ll:'Language',lpl:'Players',lpr:'Price',all:'All',solo:'Solo',p2:'2p',p4:'up to 4',p6:'6+',pa:'Any',p0:'<5K',p5:'5–15K',p15:'15–40K',p40:'40K+',sn:'Newest',sc:'Price ↑',se:'Price ↓',sr:'BGG rating',sa:'A → Z',ld:'Publication date',lx:'Exchange',da:'All',dw:'Week',dm:'Month',dy:'Year',to:'Open listing in chat ↗',sb:'Message seller',sh:'Hide ↑',th:'Search for',ti:'in chat:',up:'ask price',em:'Nothing found',ft:'Want to join the project? Write <a href=\'https://t.me/EyeAnton\' target=\'_blank\'>@EyeAnton</a> · Data from open Telegram chat · <a href="#">remove listing?</a> · Metadata: <a href="https://boardgamegeek.com" target="_blank">BGG</a>'},
+  hy:{sub:'Հայաստանի սեղանի խաղերի շուկա',si:'Որոնել...',ll:'Լեզու',lpl:'Խաղ.',lpr:'Գին',all:'Բոլ.',solo:'Սոլո',p2:'2 հոգի',p4:'մինչ 4',p6:'6+',pa:'Ցանկ.',p0:'<5K',p5:'5–15K',p15:'15–40K',p40:'40K+',sn:'Նոր',sc:'Գին ↑',se:'Գին ↓',sr:'BGG',sa:'Ա–Ω',ld:'Ամս.',da:'Բոլ.',dw:'Շաբաթ',dm:'Ամիս',dy:'Տարի',to:'Բացել հայտարարությունը ↗',sb:'Գրել վաճառողին',sh:'Թաքցնել ↑',th:'Փնտրի',ti:'խոսակց.:',up:'հստ.',em:'Չի գտնվել',ft:'<a href="https://t.me/used_boardgames_armenia" target="_blank">Telegram</a> · <a href="https://boardgamegeek.com" target="_blank">BGG</a>'}
 };
 let lang='ru';
 function setLang(l){
@@ -668,6 +701,10 @@ function filtered(){
 }
 function em(t){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))%EM.length;return EM[Math.abs(h)]}
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function sellerContact(r){
+  if(String(r.s||'').trim().toLowerCase()===OWNER.toLowerCase())return 'https://t.me/EyeAnton';
+  return r.m?'https://t.me/used_boardgames_armenia/'+r.m:'';
+}
 function showHint(btn){
   const url=btn.dataset.url;
   if(url){window.open(url,'_blank');return;}
@@ -678,10 +715,26 @@ function showHint(btn){
 }
 function fmtP(a,b){if(!a&&!b)return null;return a===b?`${a}`:`${a}–${b}`}
 function fmtT(a,b){if(!a&&!b)return null;const v=b||a;return v>=120?`${Math.round(v/60)}ч`:`${v}м`}
+function amazonSearchUrl(title,editionLanguage){
+ const suffix=editionLanguage==='РУС'?' Russian language edition':editionLanguage==='ENG'?' English edition':'';
+ return 'https://www.amazon.com/s?k='+encodeURIComponent(title+suffix+' board game');
+}
+function amazonCards(r){
+ const t=lang==='ru';
+ const langText=r.l==='РУС'?' (RU)':r.l==='ENG'?' (EN)':'';
+ const priceLabel=t?'Посмотреть цену ↗':'Check price ↗';
+ const delivery=r.t==='Pathfinder Adventure Card Game: Core Set'?(t?'Без доставки':'Excl. shipping'):(t?'Цена и доставка на Amazon':'Price & shipping on Amazon');
+ const note=t?'Цена не проверена':'Price unverified';
+ if(r.bundle&&r.t==='Sleeping Gods'){
+   const components=[['Sleeping Gods',t?'База':'Base'],['Sleeping Gods Tides of Ruin','Tides of Ruin'],['Sleeping Gods Dungeons','Dungeons']];
+   return '<div class="retail-card amazon-card amazon-set"><small>Amazon'+langText+' · '+esc(note)+'</small><div class="amazon-components">'+components.map(([name,label])=>'<a href="'+qa(amazonSearchUrl(name,r.l))+'" target="_blank" rel="noopener" title="'+qa(name)+'">'+esc(label)+' ↗</a>').join('')+'</div><small>'+esc(delivery)+'</small></div>';
+ }
+ const title=r.l==='РУС'?(r.title||r.t):r.t;
+ return '<a class="retail-card amazon-card" href="'+qa(amazonSearchUrl(title,r.l))+'" target="_blank" rel="noopener" title="'+qa(note)+'"><small>Amazon'+langText+'</small><strong>'+priceLabel+'</strong><small>'+esc(delivery)+'</small></a>';
+}
 function retailCards(r){
  const a=(STORE_OFFERS[r.t]||[]).filter(o=>o.lang===r.l||!o.lang);
- if(!a.length)return '';
- return '<div class="retail-compare"><span class="retail-label">'+(lang==='ru'?'Цены для сравнения · 28.12.2026':'Retail prices · 28 Dec 2026')+'</span><div class="retail-grid">'+a.map(o=>{
+ return '<div class="retail-compare"><span class="retail-label">'+(lang==='ru'?'Цены для сравнения':'Compare prices')+'</span><div class="retail-grid">'+a.map(o=>{
    const scope=o.scope==='base_only'||(r.bundle&&o.scope==='exact');
    const amount=Number(o.amount).toLocaleString('ru')+(o.currency==='AMD'?' ֏':' '+o.currency);
    const extra=scope?'<small class="base">'+(lang==='ru'?'Только база':'Base only')+'</small>':'';
@@ -689,7 +742,57 @@ function retailCards(r){
    const safeURL=/^https:\/\/(?:www\.)?(?:hobbygames\.am|hobby\.am|amazon\.com)\//.test(o.url)?o.url:'';
    if(!safeURL)return '';
    return '<a class="retail-card '+(out?'out':'')+'" href="'+qa(safeURL)+'" target="_blank" rel="noopener" title="'+qa(o.date)+'"><small>'+esc(o.seller)+'</small><strong>'+amount+'</strong>'+extra+(out?'<small>'+(lang==='ru'?'Нет в наличии':'Out of stock')+'</small>':'')+'</a>';
- }).join('')+'</div></div>';
+ }).join('')+amazonCards(r)+'</div></div>';
+}
+function verifiedGallery(row){
+  return (row.gallery||[]).filter(x=>/^covers\/(?:sleeping-gods|owner-photos)\/[0-9]+\.jpg$/.test(x.src));
+}
+const SET_COVERS={
+  255984:'Sleeping Gods',
+  283766:'Sleeping Gods: Tides of Ruin',
+  287670:'Sleeping Gods: Dungeons'
+};
+function bundleSummary(r){
+  const ids=(r.bundleIds||[]).filter(id=>Object.hasOwn(SET_COVERS,id));
+  if(!r.bundle||!ids.length)return '';
+  const label=lang==='ru'?'Сет · '+ids.length+' игры':'Set · '+ids.length+' games';
+  return '<div class="set-summary"><span class="set-label">'+esc(label)+'</span><div class="set-boxes">'+ids.map(id=>'<span class="set-box" title="'+qa(SET_COVERS[id])+'"><img src="covers/'+id+'.webp" loading="lazy" alt="'+qa(SET_COVERS[id])+'" onerror="this.parentElement.remove()"></span>').join('')+'</div></div>';
+}
+function setCardPhoto(el,i){
+  const photos=el.querySelectorAll('.card-gallery-photo');
+  if(!photos.length)return;
+  i=Math.min(photos.length-1,Math.max(0,i));
+  el.dataset.photo=String(i);
+  photos.forEach((im,n)=>{im.classList.toggle('active',n===i);im.setAttribute('aria-hidden',String(n!==i));});
+  el.querySelectorAll('.card-gallery-progress span').forEach((bar,n)=>bar.classList.toggle('active',n===i));
+}
+function scrubGallery(el,event){
+  if(event.pointerType!=='mouse'&&event.pointerType!=='pen')return;
+  const rect=el.getBoundingClientRect(),n=el.querySelectorAll('.card-gallery-photo').length;
+  if(n>1&&rect.width)setCardPhoto(el,Math.floor((event.clientX-rect.left)/rect.width*n));
+}
+function startGalleryTouch(el,event){
+  if(event.touches.length!==1){el._galleryTouch=null;return;}
+  const t=event.touches[0];el._galleryTouch={x:t.clientX,y:t.clientY};
+}
+function endGalleryTouch(el,event){
+  const start=el._galleryTouch,t=event.changedTouches[0];el._galleryTouch=null;
+  if(!start||!t)return;
+  const dx=t.clientX-start.x,dy=t.clientY-start.y;
+  if(Math.abs(dx)<28||Math.abs(dx)<Math.abs(dy)*1.2)return;
+  el._galleryIgnoreClickUntil=Date.now()+500;
+  if(event.cancelable)event.preventDefault();
+  setCardPhoto(el,Number(el.dataset.photo||0)+(dx<0?1:-1));
+}
+function cardGalleryClick(el,event,i){
+  if(Date.now()<(el._galleryIgnoreClickUntil||0)){event.preventDefault();return;}
+  if(event.target.closest('a,button'))return;
+  openCard(i,Number(el.dataset.photo||0));
+}
+function cardGalleryKey(el,event,i){
+  if(event.target!==el)return;
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();setCardPhoto(el,Number(el.dataset.photo||0)+(event.key==='ArrowRight'?1:-1));}
+  else if(event.key==='Enter'||event.key===' '){event.preventDefault();openCard(i,Number(el.dataset.photo||0));}
 }
 function card(r,idx){
   const b=bggOf(r),cid=coverId(r);
@@ -699,7 +802,9 @@ function card(r,idx){
   const ds=r.d.length>4?r.d.slice(0,6)+r.d.slice(8):'';
   const t=TR[lang];
   let cov=`<div class="cov-em">${em(r.t)}</div>`;
-  if(r.gallery?.length&&!r._img)cov+=`<img class="cov-real" src="${qa(r.gallery[0].src)}" alt="" loading="lazy">${r.bundle?'<div class="bundle-badge">3 IN 1</div>':''}<div class="photo-count">📷 ${r.gallery.length}</div>`;
+  const gallery=r._img?[]:verifiedGallery(r);
+  const multi=gallery.length>1;
+  if(gallery.length)cov+=gallery.map((g,i)=>`<img class="cov-real card-gallery-photo ${i===0?'active':''} ${g.rotate?'rotated':''}" src="${qa(g.src)}" alt="${qa(g[lang]||g.ru||'')}" loading="lazy" draggable="false" aria-hidden="${i!==0}">`).join('')+(multi?`<div class="photo-count">📷 ${gallery.length}</div><div class="card-gallery-progress" aria-hidden="true">${gallery.map((_,i)=>`<span class="${i===0?'active':''}"></span>`).join('')}</div>`:'');
   else if(r.bundleIds?.length&&!r._img)cov+=`<div class="cov-bundle">${r.bundleIds.map(id=>`<img src="covers/${id}.webp" alt="" loading="lazy">`).join("")}</div><div class="bundle-badge">3 IN 1</div>`;
   else if(r._img)cov+=`<img class="cov-img" src="${esc(r._img)}" alt="" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()">`;
   else if(cid)cov+=`<img class="cov-img" src="covers/${cid}.webp" data-fb="${esc(b&&b.bgg_id===cid?b.image||'':'')}" alt="" loading="lazy" onload="this.classList.add('ok')" onerror="if(this.dataset.fb){const u=this.dataset.fb;this.removeAttribute('data-fb');this.src=u}else{this.remove()}">`;
@@ -720,13 +825,16 @@ function card(r,idx){
   let genres='';
   if(b?.categories?.length)genres=`<div class="genres">${b.categories.slice(0,3).map(c=>`<span class="genre">${esc(c)}</span>`).join('')}</div>`;
   return `<div class="card">
-    <div class="cov" onclick="openCard(${idx})" style="cursor:pointer">${cov}${badges}</div>
+    <div class="cov ${multi?'has-gallery':''}" tabindex="0" aria-label="${qa(dispT(r))}" data-photo="0" onpointermove="${multi?'scrubGallery(this,event)':''}" ontouchstart="${multi?'startGalleryTouch(this,event)':''}" ontouchend="${multi?'endGalleryTouch(this,event)':''}" ontouchcancel="this._galleryTouch=null" onclick="cardGalleryClick(this,event,${idx})" onkeydown="cardGalleryKey(this,event,${idx})" style="cursor:pointer">${cov}${badges}</div>
     <div class="cbody">
       <div class="ctitle">${esc(dispT(r))}</div>
+      ${bundleSummary(r)}
       ${meta}${genres}
-      ${retailCards(r)}
       ${r.n?`<div class="note-txt">${esc(r.n)}</div>`:''}
-      <div class="sell-btn" onclick="showHint(this)" ${r.m?'data-url="https://t.me/used_boardgames_armenia/'+r.m+'"':''} >
+    </div>
+    <div class="cfoot">
+      <span class="price ${pc}">${price}</span>
+      <div class="sell-btn" onclick="showHint(this)" ${sellerContact(r)?'data-url="'+qa(sellerContact(r))+'"':''} >
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
         <span class="sb-txt">${t.sb}</span>
       </div>
@@ -734,9 +842,7 @@ function card(r,idx){
         ${r.m?`<a href="https://t.me/used_boardgames_armenia/${r.m}" target="_blank">${t.to}</a>`
         :`${t.th} <span class="gn">${esc(dispT(r))}</span> ${t.ti}<br><a href="https://t.me/used_boardgames_armenia" target="_blank">t.me/used_boardgames_armenia</a>`}
       </div>
-    </div>
-    <div class="cfoot">
-      <span class="price ${pc}">${price}</span>
+      ${retailCards(r)}
       <div class="ftags">
         ${r.x?`<span class="xtag">⇄ обмен</span>`:''}
         ${lc?`<span class="ltag ${lc}">${r.l}</span>`:''}
@@ -796,14 +902,14 @@ applyTR();render();
 
 // Modal
 let ACTIVE_GALLERY=[];
-function showGallery(row){
+function showGallery(row,initialPhoto=0){
  const view=document.getElementById('modal-gallery'), cover=document.getElementById('modal-img');
- ACTIVE_GALLERY=(row.gallery||[]).filter(x=>/^covers\/(?:sleeping-gods|owner-photos)\/[0-9]+\.jpg$/.test(x.src));
+ ACTIVE_GALLERY=verifiedGallery(row);
  view.classList.toggle('hidden-gallery',!ACTIVE_GALLERY.length);
  if(!ACTIVE_GALLERY.length)return;
  cover.style.display='none';
  document.getElementById('gallery-thumbs').innerHTML=ACTIVE_GALLERY.map((x,i)=>'<button type="button" class="photo-thumb" aria-label="'+qa(x[lang]||x.ru)+'" onclick="selectPhoto('+i+')"><img src="'+qa(x.src)+'" alt="" class="'+(x.rotate?'rotated':'')+'"></button>').join('');
- selectPhoto(0);
+ selectPhoto(Math.max(0,Math.min(ACTIVE_GALLERY.length-1,initialPhoto)));
 }
 function selectPhoto(i){
  const p=ACTIVE_GALLERY[i];if(!p)return;
@@ -811,7 +917,7 @@ function selectPhoto(i){
  document.getElementById('gallery-caption').textContent=p[lang]||p.ru;
  document.querySelectorAll('.photo-thumb').forEach((el,j)=>el.classList.toggle('active',i===j));
 }
-function openCard(i){
+function openCard(i,initialPhoto=0){
   const r=_rows[i];
   const b=bggOf(r),cid=coverId(r);
   const ov=document.getElementById('modal-ov');
@@ -824,7 +930,7 @@ function openCard(i){
     img.onerror=function(){if(fb){img.onerror=function(){img.style.display='none'};img.src=fb;}else{img.style.display='none'}};
     img.src='covers/'+cid+'.webp';
   } else { img.onerror=null; img.removeAttribute('src'); img.style.display='none'; }
-  showGallery(r);
+  showGallery(r,initialPhoto);
   // title
   document.getElementById('modal-title').textContent=dispT(r);
   // meta
@@ -852,8 +958,10 @@ function openCard(i){
   document.getElementById("modal-compare").innerHTML=retailCards(r);
   // tg link
   const tgEl=document.getElementById('modal-tg');
-  if(r.m){tgEl.href='https://t.me/used_boardgames_armenia/'+r.m;tgEl.style.display='flex';}
-  else{tgEl.style.display='none';}
+  document.getElementById('modal-tg-label').textContent=TR[lang].sb;
+  const contact=sellerContact(r);
+  if(contact){tgEl.href=contact;tgEl.style.display='flex';}
+  else{tgEl.href='https://t.me/used_boardgames_armenia';tgEl.style.display='flex';document.getElementById('modal-tg-label').textContent=TR[lang].to;}
   // bgg link
   const bggEl=document.getElementById('modal-bgg');
   const bu=bggUrl(r);
@@ -914,11 +1022,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const x=document.qu
       <div class="modal-title" id="modal-title"></div>
       <div class="modal-meta" id="modal-meta"></div>
       <div class="modal-row" id="modal-tags"></div>
-      <div class="modal-note" id="modal-note" style="display:none"></div><div id="modal-compare" class="modal-compare"></div>
+      <div class="modal-note" id="modal-note" style="display:none"></div>
       <a class="modal-btn" id="modal-tg" href="#" target="_blank">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-        Найти продавца в Telegram
+        <span id="modal-tg-label">Написать продавцу</span>
       </a>
+      <div id="modal-compare" class="modal-compare"></div>
       <div class="modal-bgg" id="modal-bgg"></div>
     </div>
   </div>
