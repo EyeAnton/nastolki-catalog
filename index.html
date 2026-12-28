@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta name="catalog-build" content="20261228-1210">
+<meta name="catalog-build" content="20261228-1221">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Boardex.am</title>
@@ -226,6 +226,15 @@ input.si::placeholder{color:var(--muted)}
 .set-box:nth-child(2){height:34px}.set-box:nth-child(3){height:31px}
 @media(max-width:400px){.set-summary{gap:3px}.set-label{padding:4px 5px}.set-boxes{gap:3px}.set-box{width:23px;height:29px}.set-box:nth-child(2){height:26px}.set-box:nth-child(3){height:24px}}
 .amazon-card strong{font-size:11px;font-weight:550;color:var(--muted)}.amazon-card strong:hover{color:var(--txt)}.amazon-set{flex-basis:135px}.amazon-components{display:flex;flex-wrap:wrap;gap:3px 8px;font-size:10px;line-height:1.3}.amazon-components a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}.amazon-components a:hover{color:var(--txt)}
+/* Shared bundle badge: sits over the photo, clear of rating and progress. */
+.cov.is-bundle .set-summary{position:absolute;z-index:5;bottom:22px;left:8px;max-width:calc(100% - 16px);width:max-content;display:flex;align-items:center;justify-content:flex-start;gap:7px;margin:0;padding:5px 7px;background:rgba(20,24,35,.89);border:1px solid rgba(220,226,255,.25);border-radius:8px;box-shadow:0 3px 10px #0005;backdrop-filter:blur(6px);pointer-events:none}
+.cov.is-bundle .set-label{background:none;border:none;padding:0;border-radius:0;color:white;font-weight:650;}
+.cov.is-bundle .set-boxes{padding:0;gap:3px}
+.cov.is-bundle .set-box{width:24px;height:30px;min-width:15px}
+.cov.is-bundle .set-box:nth-child(2){height:26px}
+.cov.is-bundle .set-box:nth-child(3){height:24px}
+.cov.is-bundle .photo-count{top:8px;left:8px;right:auto;bottom:auto}
+@media(max-width:400px){.cov.is-bundle .set-summary{gap:4px;padding:4px 5px;left:6px;max-width:calc(100% - 12px)}.cov.is-bundle .set-label{font-size:9px}.cov.is-bundle .set-boxes{gap:2px}.cov.is-bundle .set-box{width:19px;height:23px}.cov.is-bundle .set-box:nth-child(2){height:21px}.cov.is-bundle .set-box:nth-child(3){height:19px}}
 </style>
 </head>
 <body>
@@ -825,10 +834,9 @@ function card(r,idx){
   let genres='';
   if(b?.categories?.length)genres=`<div class="genres">${b.categories.slice(0,3).map(c=>`<span class="genre">${esc(c)}</span>`).join('')}</div>`;
   return `<div class="card">
-    <div class="cov ${multi?'has-gallery':''}" tabindex="0" aria-label="${qa(dispT(r))}" data-photo="0" onpointermove="${multi?'scrubGallery(this,event)':''}" ontouchstart="${multi?'startGalleryTouch(this,event)':''}" ontouchend="${multi?'endGalleryTouch(this,event)':''}" ontouchcancel="this._galleryTouch=null" onclick="cardGalleryClick(this,event,${idx})" onkeydown="cardGalleryKey(this,event,${idx})" style="cursor:pointer">${cov}${badges}</div>
+    <div class="cov ${multi?'has-gallery':''} ${r.bundle?'is-bundle':''}" tabindex="0" aria-label="${qa(dispT(r))}" data-photo="0" onpointermove="${multi?'scrubGallery(this,event)':''}" ontouchstart="${multi?'startGalleryTouch(this,event)':''}" ontouchend="${multi?'endGalleryTouch(this,event)':''}" ontouchcancel="this._galleryTouch=null" onclick="cardGalleryClick(this,event,${idx})" onkeydown="cardGalleryKey(this,event,${idx})" style="cursor:pointer">${cov}${badges}${bundleSummary(r)}</div>
     <div class="cbody">
       <div class="ctitle">${esc(dispT(r))}</div>
-      ${bundleSummary(r)}
       ${meta}${genres}
       ${r.n?`<div class="note-txt">${esc(r.n)}</div>`:''}
     </div>
