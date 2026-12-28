@@ -5,6 +5,7 @@ on:
     paths:
       - index.html
       - 'covers/**'
+      - 'components/**'
       - '.github/workflows/deploy_catalog.yml'
   workflow_dispatch:
 permissions:
