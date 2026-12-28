@@ -25,6 +25,7 @@ jobs:
           mkdir -p dist
           cp index.html dist/
           cp -r covers dist/
+          cp -r components dist/
       - name: Publish existing Pages project
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

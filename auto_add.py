@@ -35,9 +35,9 @@ args = p.parse_args()
 
 # ── Blacklist ─────────────────────────────────────────────────────────────────
 blacklist = json.loads(BLACKLIST_FILE.read_text(encoding='utf-8'))
-seller_lower = args.seller.lower().lstrip('@')
+seller_lower = args.seller.strip().casefold().lstrip('@')
 for blocked in blacklist:
-    if seller_lower == blocked.lower().lstrip('@'):
+    if seller_lower == blocked.strip().casefold().lstrip('@'):
         print(f"BLOCKED: seller '{args.seller}' is in blacklist")
         sys.exit(0)
 

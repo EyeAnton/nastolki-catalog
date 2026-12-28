@@ -67,6 +67,7 @@ jobs:
           rm -rf dist && mkdir dist
           cp index.html dist/
           cp -r covers dist/
+          cp -r components dist/
 
       - name: Deploy to Cloudflare Pages
         env:
